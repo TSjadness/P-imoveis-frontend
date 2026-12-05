@@ -40,24 +40,17 @@ export function LoginForm({ demo }: { demo?: DemoCredentials | null }) {
     }
   });
 
-  const [demoBusy, setDemoBusy] = useState(false);
-
-  /** Modo demonstração: preenche os dois campos e já autentica (a action redireciona ao painel em caso de sucesso). */
-  async function accessDemo() {
+  /** Só preenche e/senha (sem enviar) e leva o foco ao botão "Entrar no painel". */
+  function fillDemo() {
     if (!demo) return;
     setValue("email", demo.email, { shouldDirty: true, shouldValidate: true });
     setValue("password", demo.password, { shouldDirty: true, shouldValidate: true });
     setMessage(null);
-    setDemoBusy(true);
-    const result = await login({ email: demo.email, password: demo.password }, next);
-    if (result && !result.ok) {
-      setMessage(result.message);
-      setDemoBusy(false);
-    }
+    document.getElementById("login-submit")?.focus();
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6" aria-busy={demoBusy || undefined}>
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
       {message && (
         <p role="alert" className="flex items-start gap-2 border-l-2 border-accent-strong bg-accent-soft px-4 py-3 text-sm font-medium text-ink">
           <WarningCircle size={18} weight="bold" aria-hidden className="mt-0.5 shrink-0 text-accent-strong" />
@@ -127,7 +120,7 @@ export function LoginForm({ demo }: { demo?: DemoCredentials | null }) {
         {isSubmitting ? "Entrando…" : "Entrar no painel"}
       </button>
 
-      {demo && <DemoAccessCard email={demo.email} password={demo.password} onAccess={accessDemo} busy={demoBusy || isSubmitting} />}
+      {demo && <DemoAccessCard email={demo.email} password={demo.password} onFill={fillDemo} busy={isSubmitting} />}
     </form>
   );
 }

@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { isDemoMode } from "../src/lib/demo-mode.ts";
 import { createSeedDatabase } from "../src/lib/data/mock/seed.ts";
 import type { MockDatabase } from "../src/lib/data/mock/seed.ts";
 
@@ -34,9 +35,9 @@ if (provider === "supabase") {
   );
 }
 
-if (env("DEMO_MODE").toLowerCase() === "true") {
+if (isDemoMode()) {
   warnings.push(
-    "DEMO_MODE=true: o site mostra a barra \"Painel de gestão\" e o login EXIBE e-mail e senha publicamente. Use uma senha só da demo e desligue (false) em site de cliente real. Vale a partir do próximo build.",
+    "MODO DEMO ATIVO (DEMO_MODE=true, ou DEMO_MODE ausente sem ADMIN_PASSWORD): o site mostra a barra \"Painel de gestão\" e o login EXIBE e-mail e senha publicamente. Use uma senha só da demo e desligue (false) em site de cliente real. Vale a partir do próximo build.",
   );
 } else {
   ok.push("DEMO_MODE desligado (sem barra de demonstração e sem credenciais no login)");

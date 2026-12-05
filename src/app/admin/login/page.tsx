@@ -50,10 +50,10 @@ export default async function LoginPage() {
             <p className="mt-2 text-surface-700">
               Use o e-mail e a senha definidos no arquivo de configuração.
             </p>
-            {/* O formulário só aparece depois do JavaScript (useSearchParams); reservar a altura dele evita o salto de layout (CLS). Alturas medidas: 15,8rem sem o card demo, 35,6rem com ele. */}
+            {/* O formulário só aparece depois do JavaScript (useSearchParams); reservar a altura dele evita o salto de layout (CLS). Alturas medidas: 15,8rem sem o card demo, 38,1rem com ele. */}
             <div
               className={
-                demo ? "mt-10 min-h-[35.6rem]" : "mt-10 min-h-[15.8rem]"
+                demo ? "mt-10 min-h-[38.1rem]" : "mt-10 min-h-[15.8rem]"
               }
             >
               <Suspense>

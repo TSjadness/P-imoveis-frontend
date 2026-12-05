@@ -25,8 +25,6 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
   const settings = await getSiteSettings();
   return (
     <>
-    {/* Aplica o tema salvo antes da pintura do painel (evita piscar claro→escuro). */}
-    <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('admin:theme')==='dark')document.body.setAttribute('data-admin-theme','dark')}catch(e){}" }} />
     <AdminShell
       siteName={settings.siteName}
       demo={isDemoMode()}

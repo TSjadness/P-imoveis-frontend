@@ -43,7 +43,9 @@ export function createEnvAuthService(defaultName: () => Promise<string>): AuthSe
       const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
       const adminPassword = process.env.ADMIN_PASSWORD ?? "";
       if (!adminEmail || !adminPassword) {
-        return { error: "Login não configurado: defina ADMIN_EMAIL e ADMIN_PASSWORD no .env.local." };
+        // Preview sem variáveis: só existe a conta demo; qualquer outra credencial é simplesmente incorreta.
+        if (demo) return { error: "E-mail ou senha incorretos." };
+        return { error: "Login não configurado: defina ADMIN_EMAIL e ADMIN_PASSWORD nas variáveis de ambiente (.env.local ou painel da hospedagem)." };
       }
 
       // As duas comparações sempre rodam, para não revelar qual campo errou pelo tempo de resposta.

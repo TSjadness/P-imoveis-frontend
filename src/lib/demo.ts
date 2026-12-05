@@ -9,9 +9,9 @@ import "server-only";
  * ATENÇÃO: o site público e o login são páginas ESTÁTICAS, então a variável é lida na hora do build (`npm run build`);
  * em `npm run dev` vale ao reiniciar o servidor. Mudar DEMO_MODE exige novo build.
  */
-export function isDemoMode(): boolean {
-  return process.env.DEMO_MODE?.trim().toLowerCase() === "true";
-}
+import { isDemoMode } from "@/lib/demo-mode";
+
+export { isDemoMode };
 
 export interface DemoCredentials {
   email: string;
@@ -19,8 +19,8 @@ export interface DemoCredentials {
 }
 
 /** Padrões da conta de demonstração (podem ser trocados com DEMO_EMAIL / DEMO_PASSWORD). São públicos de propósito. */
-const DEFAULT_DEMO_EMAIL = "demo@corretor.demo";
-const DEFAULT_DEMO_PASSWORD = "demo-acesso-2026";
+const DEFAULT_DEMO_EMAIL = "corretor@example.com";
+const DEFAULT_DEMO_PASSWORD = "admin1234";
 
 /**
  * Conta EXCLUSIVA da demonstração (DEMO_EMAIL / DEMO_PASSWORD), distinta de ADMIN_EMAIL / ADMIN_PASSWORD: as credenciais

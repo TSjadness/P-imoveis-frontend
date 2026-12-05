@@ -308,7 +308,7 @@ rate limit, busca/facetas, parser de frase, favoritos, simulador, agendamento, k
 - **Demo (R2, entregue):** `DEMO_MODE=true` (só o valor "true") liga: `components/public/demo-bar.tsx` (faixa Sol de 36px acima do header, renderizada em
   `PublicShell`, nome de transição `demo-bar`), `components/admin/demo-access-card.tsx` (card em `/admin/login`: copiar e-mail/senha com Clipboard API +
   plano B `execCommand` + aviso, e "Preencher automaticamente" via `setValue` do RHF com foco no `#login-submit`) e o aviso "Modo demonstração" no
-  `AdminShell`. Helpers em `lib/demo.ts` (`isDemoMode`, `demoCredentials`: a ÚNICA função que manda a senha ao navegador, null com o modo desligado).
+  `AdminShell`. Helpers em `lib/demo.ts` (`isDemoMode` vive em `lib/demo-mode.ts`: `DEMO_MODE` explícito manda; ausente = ligado só se `ADMIN_PASSWORD` ausente, e então `SESSION_SECRET` cai num segredo público da demo; padrões da demo `corretor@example.com`/`admin1234`; o card tem "Preencher automaticamente" + "Acessar demonstração". `demoCredentials`: a ÚNICA função que manda a senha ao navegador, null com o modo desligado).
   **O site público e o login são estáticos: DEMO_MODE é lido no BUILD** (no `dev`, ao reiniciar); mudou o valor → novo `npm run build`. Verificado: com o
   modo desligado não há "Painel de gestão", "Acesso de demonstração" nem a senha em nenhuma rota nem em `.next`. `npm run preflight` avisa se estiver
   ligado. NÃO mexer no limite de login (8 por 15 min): cada "Entrar" conta, o "Preencher" não. Lição: o form do login só aparece após o JS

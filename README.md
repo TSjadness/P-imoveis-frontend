@@ -34,9 +34,9 @@ Abra o `.env.local` e preencha (no macOS/Linux, use `cp` em vez de `copy`):
 |---|---|
 | `DATA_PROVIDER` | `mock` (padrão). `supabase` só depois de implementar os stubs (ver abaixo). |
 | `NEXT_PUBLIC_SITE_URL` | URL pública, sem barra no fim. Usada em metadata, sitemap, OG e links de compartilhamento. |
-| `DEMO_MODE` | `true` liga o modo demonstração (ver "Modo demonstração" abaixo). Em site de cliente real: `false` ou ausente. |
+| `DEMO_MODE` | Ausente = liga sozinho só se `ADMIN_PASSWORD` também estiver ausente (preview na Vercel sem variáveis; usa o segredo de sessão público da demo). `false` desliga sempre. `true` liga o modo demonstração (ver "Modo demonstração" abaixo). Em site de cliente real: `false` ou ausente. |
 
-A demonstração usa uma conta EXCLUSIVA (`DEMO_EMAIL` / `DEMO_PASSWORD`, padrões `demo@corretor.demo` / `demo-acesso-2026`), distinta do admin real; o botão "Acessar demonstração" do login entra com um clique.
+A demonstração usa uma conta EXCLUSIVA (`DEMO_EMAIL` / `DEMO_PASSWORD`, padrões `corretor@example.com` / `admin1234`), distinta do admin real; o botão "Acessar demonstração" do login entra com um clique.
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Login do painel. **Troque a senha.** |
 | `ADMIN_NAME` | Nome exibido no painel (opcional; padrão = nome do corretor). |
 | `SESSION_SECRET` | Segredo do JWT da sessão, com pelo menos 32 caracteres. Para gerar: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |

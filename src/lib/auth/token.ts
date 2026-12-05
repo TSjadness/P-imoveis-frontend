@@ -1,6 +1,7 @@
 import { jwtVerify, SignJWT } from "jose";
 
 import type { Session } from "@/lib/data/types";
+import { DEMO_SESSION_SECRET, isDemoMode } from "@/lib/demo-mode";
 
 /*
  * Token de sessão (JWT HS256 assinado com SESSION_SECRET).
@@ -14,7 +15,9 @@ export const SESSION_MAX_AGE = 60 * 60 * 8;
 const ISSUER = "corretor-admin";
 
 function secretKey(): Uint8Array {
-  const secret = process.env.SESSION_SECRET ?? "";
+  let secret = process.env.SESSION_SECRET ?? "";
+  // Só no modo demonstração (preview sem variáveis de ambiente); em produção o segredo continua obrigatório.
+  if (secret.length < 32 && isDemoMode()) secret = DEMO_SESSION_SECRET;
   if (secret.length < 32) {
     throw new Error("SESSION_SECRET ausente ou curto (mínimo 32 caracteres). Configure no .env.local.");
   }
