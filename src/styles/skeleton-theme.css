@@ -1,0 +1,223 @@
+/*
+ * Tema do Skeleton UI (https://www.skeleton.dev, MIT) na identidade nova (especificação §4). Ativado por data-theme="corretor"
+ * no <html> (src/app/layout.tsx). TODAS as cores apontam para os tokens de theme.css: trocar as cores no admin muda o Skeleton.
+ *
+ * Paletas: primary = Tinta (escala --primary-*) · secondary = Sol (a cor de destaque) · tertiary = Cacto (fixo) ·
+ * success = Cacto forte · warning = Ipê (fixo) · error = vermelho funcional #b3261e (fora da marca, só para erros) ·
+ * surface = neutros quentes (--surface-*).
+ * Texto: SOBRE Sol, Cacto e Ipê vai Tinta (do 50 ao 800); sobre as demais, Papel. Assim todo preset-filled-*-500 passa AA
+ * (Sol/Tinta 6,1 · Cacto/Tinta 6,1 · Ipê/Tinta 12,2 · Cacto forte/Papel ≥ 5,5 · vermelho/Papel 6,3).
+ */
+[data-theme="corretor"] {
+  --spacing: 0.25rem;
+  --text-scaling: 1;
+
+  /* Tipografia: a mesma do site. */
+  --typo-base--font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --typo-base--font-size: inherit;
+  --typo-base--line-height: inherit;
+  --typo-base--letter-spacing: 0em;
+  --typo-base--color-light: var(--brand-ink);
+  --typo-base--color-dark: var(--brand-paper);
+  --typo-heading--font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --typo-heading--font-weight: 700;
+  --typo-heading--letter-spacing: -0.035em;
+  --typo-heading--color-light: inherit;
+  --typo-heading--color-dark: inherit;
+  --typo-anchor--font-family: inherit;
+  --typo-anchor--color-light: var(--brand-accent-strong);
+  --typo-anchor--color-dark: var(--brand-accent-light);
+  --typo-anchor--text-decoration-line: underline;
+  --typo-anchor--text-underline-offset: 0.2em;
+
+  /* Forma: cantos retos / raio mínimo, como o resto do site. */
+  --radius-base: 2px;
+  --radius-container: 2px;
+  --corner-shape-base: round;
+  --corner-shape-container: round;
+  --default-border-width: 1px;
+  --default-outline-width: 1px;
+  --default-ring-width: 1px;
+
+  --color-root-bg-light: var(--brand-background);
+  --color-root-bg-dark: var(--brand-ink);
+  --color-brand-light: var(--brand-ink);
+  --color-brand-contrast-light: var(--brand-paper);
+  --color-brand-dark: var(--brand-ink);
+  --color-brand-contrast-dark: var(--brand-paper);
+
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+  --color-primary-950: var(--primary-950);
+  --color-primary-contrast-dark: var(--brand-ink);
+  --color-primary-contrast-light: var(--brand-paper);
+  --color-primary-contrast-50: var(--color-primary-contrast-dark);
+  --color-primary-contrast-100: var(--color-primary-contrast-dark);
+  --color-primary-contrast-200: var(--color-primary-contrast-dark);
+  --color-primary-contrast-300: var(--color-primary-contrast-dark);
+  --color-primary-contrast-400: var(--color-primary-contrast-dark);
+  --color-primary-contrast-500: var(--color-primary-contrast-light);
+  --color-primary-contrast-600: var(--color-primary-contrast-light);
+  --color-primary-contrast-700: var(--color-primary-contrast-light);
+  --color-primary-contrast-800: var(--color-primary-contrast-light);
+  --color-primary-contrast-900: var(--color-primary-contrast-light);
+  --color-primary-contrast-950: var(--color-primary-contrast-light);
+
+  --color-secondary-50: color-mix(in srgb, var(--brand-accent) 8%, white);
+  --color-secondary-100: color-mix(in srgb, var(--brand-accent) 16%, white);
+  --color-secondary-200: color-mix(in srgb, var(--brand-accent) 30%, white);
+  --color-secondary-300: color-mix(in srgb, var(--brand-accent) 48%, white);
+  --color-secondary-400: color-mix(in srgb, var(--brand-accent) 72%, white);
+  --color-secondary-500: var(--brand-accent);
+  --color-secondary-600: color-mix(in srgb, var(--brand-accent) 88%, black);
+  --color-secondary-700: color-mix(in srgb, var(--brand-accent) 76%, black);
+  --color-secondary-800: color-mix(in srgb, var(--brand-accent) 64%, black);
+  --color-secondary-900: color-mix(in srgb, var(--brand-accent) 52%, black);
+  --color-secondary-950: color-mix(in srgb, var(--brand-accent) 40%, black);
+  --color-secondary-contrast-dark: var(--brand-ink);
+  --color-secondary-contrast-light: var(--brand-paper);
+  --color-secondary-contrast-50: var(--color-secondary-contrast-dark);
+  --color-secondary-contrast-100: var(--color-secondary-contrast-dark);
+  --color-secondary-contrast-200: var(--color-secondary-contrast-dark);
+  --color-secondary-contrast-300: var(--color-secondary-contrast-dark);
+  --color-secondary-contrast-400: var(--color-secondary-contrast-dark);
+  --color-secondary-contrast-500: var(--color-secondary-contrast-dark);
+  --color-secondary-contrast-600: var(--color-secondary-contrast-dark);
+  --color-secondary-contrast-700: var(--color-secondary-contrast-dark);
+  --color-secondary-contrast-800: var(--color-secondary-contrast-dark);
+  --color-secondary-contrast-900: var(--color-secondary-contrast-light);
+  --color-secondary-contrast-950: var(--color-secondary-contrast-light);
+
+  --color-tertiary-50: color-mix(in srgb, var(--brand-cacto) 8%, white);
+  --color-tertiary-100: color-mix(in srgb, var(--brand-cacto) 16%, white);
+  --color-tertiary-200: color-mix(in srgb, var(--brand-cacto) 30%, white);
+  --color-tertiary-300: color-mix(in srgb, var(--brand-cacto) 48%, white);
+  --color-tertiary-400: color-mix(in srgb, var(--brand-cacto) 72%, white);
+  --color-tertiary-500: var(--brand-cacto);
+  --color-tertiary-600: color-mix(in srgb, var(--brand-cacto) 88%, black);
+  --color-tertiary-700: color-mix(in srgb, var(--brand-cacto) 76%, black);
+  --color-tertiary-800: color-mix(in srgb, var(--brand-cacto) 64%, black);
+  --color-tertiary-900: color-mix(in srgb, var(--brand-cacto) 52%, black);
+  --color-tertiary-950: color-mix(in srgb, var(--brand-cacto) 40%, black);
+  --color-tertiary-contrast-dark: var(--brand-ink);
+  --color-tertiary-contrast-light: var(--brand-paper);
+  --color-tertiary-contrast-50: var(--color-tertiary-contrast-dark);
+  --color-tertiary-contrast-100: var(--color-tertiary-contrast-dark);
+  --color-tertiary-contrast-200: var(--color-tertiary-contrast-dark);
+  --color-tertiary-contrast-300: var(--color-tertiary-contrast-dark);
+  --color-tertiary-contrast-400: var(--color-tertiary-contrast-dark);
+  --color-tertiary-contrast-500: var(--color-tertiary-contrast-dark);
+  --color-tertiary-contrast-600: var(--color-tertiary-contrast-dark);
+  --color-tertiary-contrast-700: var(--color-tertiary-contrast-dark);
+  --color-tertiary-contrast-800: var(--color-tertiary-contrast-dark);
+  --color-tertiary-contrast-900: var(--color-tertiary-contrast-light);
+  --color-tertiary-contrast-950: var(--color-tertiary-contrast-light);
+
+  --color-success-50: color-mix(in srgb, var(--brand-cacto-strong) 8%, white);
+  --color-success-100: color-mix(in srgb, var(--brand-cacto-strong) 16%, white);
+  --color-success-200: color-mix(in srgb, var(--brand-cacto-strong) 30%, white);
+  --color-success-300: color-mix(in srgb, var(--brand-cacto-strong) 48%, white);
+  --color-success-400: color-mix(in srgb, var(--brand-cacto-strong) 72%, white);
+  --color-success-500: var(--brand-cacto-strong);
+  --color-success-600: color-mix(in srgb, var(--brand-cacto-strong) 88%, black);
+  --color-success-700: color-mix(in srgb, var(--brand-cacto-strong) 76%, black);
+  --color-success-800: color-mix(in srgb, var(--brand-cacto-strong) 64%, black);
+  --color-success-900: color-mix(in srgb, var(--brand-cacto-strong) 52%, black);
+  --color-success-950: color-mix(in srgb, var(--brand-cacto-strong) 40%, black);
+  --color-success-contrast-dark: var(--brand-ink);
+  --color-success-contrast-light: var(--brand-paper);
+  --color-success-contrast-50: var(--color-success-contrast-dark);
+  --color-success-contrast-100: var(--color-success-contrast-dark);
+  --color-success-contrast-200: var(--color-success-contrast-dark);
+  --color-success-contrast-300: var(--color-success-contrast-dark);
+  --color-success-contrast-400: var(--color-success-contrast-dark);
+  --color-success-contrast-500: var(--color-success-contrast-light);
+  --color-success-contrast-600: var(--color-success-contrast-light);
+  --color-success-contrast-700: var(--color-success-contrast-light);
+  --color-success-contrast-800: var(--color-success-contrast-light);
+  --color-success-contrast-900: var(--color-success-contrast-light);
+  --color-success-contrast-950: var(--color-success-contrast-light);
+
+  --color-warning-50: color-mix(in srgb, var(--brand-ipe) 8%, white);
+  --color-warning-100: color-mix(in srgb, var(--brand-ipe) 16%, white);
+  --color-warning-200: color-mix(in srgb, var(--brand-ipe) 30%, white);
+  --color-warning-300: color-mix(in srgb, var(--brand-ipe) 48%, white);
+  --color-warning-400: color-mix(in srgb, var(--brand-ipe) 72%, white);
+  --color-warning-500: var(--brand-ipe);
+  --color-warning-600: color-mix(in srgb, var(--brand-ipe) 88%, black);
+  --color-warning-700: color-mix(in srgb, var(--brand-ipe) 76%, black);
+  --color-warning-800: color-mix(in srgb, var(--brand-ipe) 64%, black);
+  --color-warning-900: color-mix(in srgb, var(--brand-ipe) 52%, black);
+  --color-warning-950: color-mix(in srgb, var(--brand-ipe) 40%, black);
+  --color-warning-contrast-dark: var(--brand-ink);
+  --color-warning-contrast-light: var(--brand-paper);
+  --color-warning-contrast-50: var(--color-warning-contrast-dark);
+  --color-warning-contrast-100: var(--color-warning-contrast-dark);
+  --color-warning-contrast-200: var(--color-warning-contrast-dark);
+  --color-warning-contrast-300: var(--color-warning-contrast-dark);
+  --color-warning-contrast-400: var(--color-warning-contrast-dark);
+  --color-warning-contrast-500: var(--color-warning-contrast-dark);
+  --color-warning-contrast-600: var(--color-warning-contrast-dark);
+  --color-warning-contrast-700: var(--color-warning-contrast-dark);
+  --color-warning-contrast-800: var(--color-warning-contrast-dark);
+  --color-warning-contrast-900: var(--color-warning-contrast-light);
+  --color-warning-contrast-950: var(--color-warning-contrast-light);
+
+  --color-error-50: color-mix(in srgb, #b3261e 8%, white);
+  --color-error-100: color-mix(in srgb, #b3261e 16%, white);
+  --color-error-200: color-mix(in srgb, #b3261e 30%, white);
+  --color-error-300: color-mix(in srgb, #b3261e 48%, white);
+  --color-error-400: color-mix(in srgb, #b3261e 72%, white);
+  --color-error-500: #b3261e;
+  --color-error-600: color-mix(in srgb, #b3261e 88%, black);
+  --color-error-700: color-mix(in srgb, #b3261e 76%, black);
+  --color-error-800: color-mix(in srgb, #b3261e 64%, black);
+  --color-error-900: color-mix(in srgb, #b3261e 52%, black);
+  --color-error-950: color-mix(in srgb, #b3261e 40%, black);
+  --color-error-contrast-dark: var(--brand-ink);
+  --color-error-contrast-light: var(--brand-paper);
+  --color-error-contrast-50: var(--color-error-contrast-dark);
+  --color-error-contrast-100: var(--color-error-contrast-dark);
+  --color-error-contrast-200: var(--color-error-contrast-dark);
+  --color-error-contrast-300: var(--color-error-contrast-dark);
+  --color-error-contrast-400: var(--color-error-contrast-dark);
+  --color-error-contrast-500: var(--color-error-contrast-light);
+  --color-error-contrast-600: var(--color-error-contrast-light);
+  --color-error-contrast-700: var(--color-error-contrast-light);
+  --color-error-contrast-800: var(--color-error-contrast-light);
+  --color-error-contrast-900: var(--color-error-contrast-light);
+  --color-error-contrast-950: var(--color-error-contrast-light);
+
+  --color-surface-50: var(--surface-50);
+  --color-surface-100: var(--surface-100);
+  --color-surface-200: var(--surface-200);
+  --color-surface-300: var(--surface-300);
+  --color-surface-400: var(--surface-400);
+  --color-surface-500: var(--surface-500);
+  --color-surface-600: var(--surface-600);
+  --color-surface-700: var(--surface-700);
+  --color-surface-800: var(--surface-800);
+  --color-surface-900: var(--surface-900);
+  --color-surface-950: var(--surface-950);
+  --color-surface-contrast-dark: var(--brand-ink);
+  --color-surface-contrast-light: var(--brand-paper);
+  --color-surface-contrast-50: var(--color-surface-contrast-dark);
+  --color-surface-contrast-100: var(--color-surface-contrast-dark);
+  --color-surface-contrast-200: var(--color-surface-contrast-dark);
+  --color-surface-contrast-300: var(--color-surface-contrast-dark);
+  --color-surface-contrast-400: var(--color-surface-contrast-dark);
+  --color-surface-contrast-500: var(--color-surface-contrast-light);
+  --color-surface-contrast-600: var(--color-surface-contrast-light);
+  --color-surface-contrast-700: var(--color-surface-contrast-light);
+  --color-surface-contrast-800: var(--color-surface-contrast-light);
+  --color-surface-contrast-900: var(--color-surface-contrast-light);
+  --color-surface-contrast-950: var(--color-surface-contrast-light);
+}

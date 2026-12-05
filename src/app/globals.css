@@ -1,0 +1,437 @@
+@import "tailwindcss";
+/*
+ * Skeleton UI (MIT): utilitários (btn, card, badge, chip, input, placeholder…) + estilos SÓ dos componentes React
+ * que usamos (Tabs, Toast, Pagination; escopados por [data-scope], não afetam a PrimeReact) + o nosso tema
+ * (data-theme="corretor" no <html>).
+ * Por que não `@import "@skeletonlabs/skeleton-react"`: ele traz o CSS de TODOS os componentes (~+10 KB gz no CSS
+ * que bloqueia a renderização). O pacote só exporta "." (sem subcaminhos), então importamos os arquivos por caminho
+ * relativo. Ao usar outro componente do Skeleton, adicione a linha dele aqui.
+ * Ordem importa: o theme.css do projeto vem DEPOIS, para as escalas primary e surface continuarem as da marca.
+ */
+@import "@skeletonlabs/skeleton";
+@import "../../node_modules/@skeletonlabs/skeleton-common/src/components/tabs.css" layer(base);
+@import "../../node_modules/@skeletonlabs/skeleton-common/src/components/toast.css" layer(base);
+@import "../../node_modules/@skeletonlabs/skeleton-common/src/components/pagination.css" layer(base);
+@import "../styles/skeleton-theme.css";
+@import "../styles/theme.css";
+
+/* Classes do preset Tailwind da PrimeReact 10 (modo unstyled) — o Tailwind v4 ignora node_modules por padrão. */
+@source "../../node_modules/primereact/passthrough/tailwind/index.esm.js";
+
+/* Keyframes do Marquee (Magic UI). */
+@theme {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-heart-pop: heart-pop 450ms var(--ease-editorial);
+  --animate-step-in: step-in 420ms var(--ease-editorial);
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes heart-pop {
+    0% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.35);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+/* O site é só claro: "dark:" só ativa com a classe .dark (nunca aplicada), não com a preferência do sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* Cantos levemente arredondados: controles 6px, cartões 10px. Blocos de ponta a ponta (seções) ficam retos de propósito. */
+  button,
+  select,
+  textarea,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) {
+    border-radius: var(--radius-control);
+  }
+  .border:not(table):not(th):not(td):not(tr):not(button):not(input):not(select):not(textarea) {
+    border-radius: var(--radius-card);
+  }
+  a[class*="px-"][class*="bg-accent"],
+  a[class*="px-"][class*="bg-ink"],
+  a[class*="px-"][class*="bg-paper"],
+  a[class*="px-"][class*="bg-ipe"],
+  a[class*="px-"][class*="border"],
+  :is(span, li, p)[class*="px-"][class*="bg-ipe"],
+  :is(span, li, p)[class*="px-"][class*="bg-accent"],
+  :is(span, li, p)[class*="px-"][class*="bg-ink"],
+  :is(span, li, p)[class*="px-"][class*="bg-paper"],
+  :is(span, li, p)[class*="px-"][class*="bg-surface"],
+  :is(span, li, p)[class*="px-"][class*="border"] {
+    border-radius: var(--radius-control);
+  }
+  /* Elementos que o pass-through da Prime / Skeleton marca com data-pc-*: respeitam as variáveis acima. */
+  .overflow-hidden.border,
+  [class*="overflow-hidden"][class*="border"] {
+    border-radius: var(--radius-card);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--brand-background);
+    color: var(--brand-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    /* A Bricolage não tem itálico: sem isto o navegador "entorta" a fonte (oblíquo sintético, feio). */
+    font-synthesis: none;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--brand-accent);
+    /* Texto TINTA sobre Sol (6,1:1); branco daria só 3,09. */
+    color: var(--brand-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-accent-strong);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * Cópia da regra base da PrimeReact 10 (MIT). A Prime só injeta esse CSS no cliente; sem ele no HTML do servidor,
+   * o input/select ocultos do Dropdown ocupam espaço até a hidratação e empurram o rótulo (CLS ~0,06 na home).
+   */
+  .p-hidden-accessible {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    opacity: 0;
+    overflow: hidden;
+    padding: 0;
+    pointer-events: none;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  /* Grão sutil de papel (SVG fractal noise inline, sem requisição extra). */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Linha fina editorial. */
+  .hairline {
+    border-color: color-mix(in oklab, var(--brand-ink) 14%, transparent);
+  }
+
+  /* Link "pular para o conteúdo". */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--brand-ink);
+    color: var(--brand-paper);
+    border-radius: var(--radius-sm);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* Os títulos do site antigo usavam font-normal (serifada leve); na Bricolage o peso forte é a identidade. */
+@layer utilities {
+  :is(h1, h2, h3, h4).font-normal {
+    font-weight: 700;
+  }
+}
+
+@utility container-editorial {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/*
+ * Transições de navegação (View Transitions API via <ViewTransition> do React 19.3).
+ * Só animam navegações iniciadas por <Link>/router (o Voltar do navegador não anima, por decisão do React).
+ * Regra: só opacity/transform, durações curtas e a mesma curva do site (--ease-editorial).
+ * Classes usadas nos componentes: .page-in/.page-out (troca de página), .morph (foto do imóvel do card ao detalhe),
+ * .reveal-in/.reveal-out (do skeleton ao conteúdo). Elementos fixos (header e botão do WhatsApp) têm nome próprio
+ * e ficam parados durante a troca.
+ */
+:root {
+  --vt-fast: 160ms;
+  --vt-base: 340ms;
+  --vt-slow: 520ms;
+}
+
+/* O "root" (o resto da página) troca na hora; quem anima são os elementos nomeados abaixo. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Não bloqueia cliques durante a animação. */
+::view-transition {
+  pointer-events: none;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Troca de página: a antiga some rápido; a nova sobe suave logo depois. */
+::view-transition-old(.page-out) {
+  animation: var(--vt-fast) ease-in both vt-fade reverse;
+}
+::view-transition-new(.page-in) {
+  animation: var(--vt-base) var(--ease-editorial) calc(var(--vt-fast) * 0.6) both vt-rise;
+}
+
+/* Skeleton → conteúdo: o placeholder se dissolve e o conteúdo sobe de leve. */
+::view-transition-old(.reveal-out) {
+  animation: var(--vt-fast) ease-out both vt-fade reverse;
+}
+::view-transition-new(.reveal-in) {
+  animation: var(--vt-base) var(--ease-editorial) calc(var(--vt-fast) * 0.5) both vt-rise;
+}
+
+/* Foto do imóvel: do card ao detalhe (e de volta). O blur esconde a interpolação de pixels no meio do caminho. */
+::view-transition-group(.morph) {
+  animation-duration: var(--vt-slow);
+  animation-timing-function: var(--ease-editorial);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: vt-via-blur;
+  animation-duration: var(--vt-slow);
+}
+@keyframes vt-via-blur {
+  35% {
+    filter: blur(3px);
+  }
+}
+
+/* Catálogo: ao filtrar/paginar, cards novos sobem, os que saem se dissolvem e os que ficam deslizam para o novo lugar. */
+@keyframes vt-rise-sm {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+::view-transition-new(.card-in) {
+  animation: var(--vt-base) var(--ease-editorial) calc(var(--vt-fast) * 0.5) both vt-rise-sm;
+}
+::view-transition-old(.card-out) {
+  animation: var(--vt-fast) ease-in both vt-fade reverse;
+}
+::view-transition-group(.card-move) {
+  animation-duration: var(--vt-base);
+  animation-timing-function: var(--ease-editorial);
+}
+
+/* Header e botão do WhatsApp ficam parados (âncora visual). */
+::view-transition-group(site-header),
+::view-transition-group(demo-bar),
+::view-transition-group(site-fab),
+::view-transition-group(admin-sidebar),
+::view-transition-group(admin-topbar) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header),
+::view-transition-old(demo-bar),
+::view-transition-old(site-fab),
+::view-transition-old(admin-sidebar),
+::view-transition-old(admin-topbar) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(demo-bar),
+::view-transition-new(site-fab),
+::view-transition-new(admin-sidebar),
+::view-transition-new(admin-topbar) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/*
+ * Vitrine: animações ligadas à rolagem, em CSS puro (rodam fora da thread principal, sem JavaScript).
+ * Progressive enhancement: sem suporte a `animation-timeline` (ou com movimento reduzido) os elementos ficam no
+ * estado final, nunca escondidos.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rule-draw {
+      transform-origin: left center;
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 90%;
+    }
+    @keyframes rule-draw {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  /* Indicação de rolagem do hero: uma linha que "escorre" em loop. */
+  .scroll-cue::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 100%;
+    background: currentColor;
+    transform-origin: top;
+    animation: scroll-cue 2.4s var(--ease-editorial) infinite;
+  }
+  @keyframes scroll-cue {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+}
+
+/*
+ * Cinematográfico (redesign R3). Ken Burns do hero: zoom lento no slide ativo (CSS puro, só transform: compositor).
+ * Com movimento reduzido a foto fica parada.
+ */
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+@utility animate-kenburns {
+  animation: kenburns 10s ease-out forwards;
+  transform-origin: 60% 40%;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

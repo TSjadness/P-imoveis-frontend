@@ -1,0 +1,220 @@
+/*
+ * Tokens de marca — redesign "Moderno vibrante + cinematográfico + arquitetônico" (especificação §4).
+ *
+ * Fonte da verdade: 3 cores editáveis no admin (SiteSettings.theme), injetadas no <html> como --brand-primary (Tinta),
+ * --brand-accent (Sol) e --brand-background (Papel). Cacto e Ipê são FIXOS. Todo o resto deriva por color-mix em sRGB,
+ * com a MESMA matemática de src/lib/theme/contrast.ts (que alimenta os avisos de contraste do admin), então o site
+ * inteiro — inclusive Prime e Skeleton — acompanha quando o corretor troca as cores.
+ *
+ * Contrastes (padrão): Tinta/Papel 17,3 · Tinta sobre Sol 6,1 · Sol forte sobre Papel 5,6 e sobre surface-100 4,8 ·
+ * Cacto forte sobre Papel 5,7 e sobre surface-100 4,8. Texto colorido NUNCA sobre surface-200 ou mais escuro (4,0).
+ * REGRAS: texto sobre Sol é TINTA (branco dá só 3,09); Sol puro NUNCA como texto sobre Papel (2,84): use accent-strong;
+ * Ipê só como preenchimento (sobre Papel dá 1,42).
+ */
+
+:root {
+  /* Valores padrão (sobrescritos pelo layout com os dados do admin). */
+  --brand-primary: #111113; /* Tinta */
+  --brand-accent: #ff5b2e; /* Sol */
+  --brand-background: #f7f5f0; /* Papel */
+  /* Fixos da marca. */
+  --brand-cacto: #00a67e;
+  --brand-ipe: #ffc83d;
+  /* A tinta do texto É a cor primária. */
+  --brand-ink: var(--brand-primary);
+  /* Superfície elevada (cards, campos): um fio mais clara que o fundo. */
+  --brand-paper: color-mix(in srgb, var(--brand-background) 55%, white);
+
+  /* Variantes para TEXTO: Sol/Cacto escurecidos 33% passam AA sobre o Papel E sobre os fundos de seção (surface-100);
+     25% passava só no Papel. A clara serve sobre fundos escuros. */
+  --brand-accent-strong: color-mix(in srgb, var(--brand-accent) 67%, black);
+  --brand-accent-soft: color-mix(in srgb, var(--brand-accent) 14%, var(--brand-background));
+  --brand-accent-light: color-mix(in srgb, var(--brand-accent) 85%, white);
+  --brand-cacto-strong: color-mix(in srgb, var(--brand-cacto) 67%, black);
+
+  /* ---------- Escala primária (derivada da Tinta) ---------- */
+  --primary-50: color-mix(in srgb, var(--brand-primary) 6%, white);
+  --primary-100: color-mix(in srgb, var(--brand-primary) 12%, white);
+  --primary-200: color-mix(in srgb, var(--brand-primary) 24%, white);
+  --primary-300: color-mix(in srgb, var(--brand-primary) 40%, white);
+  --primary-400: color-mix(in srgb, var(--brand-primary) 60%, white);
+  --primary-500: color-mix(in srgb, var(--brand-primary) 80%, white);
+  --primary-600: var(--brand-primary);
+  --primary-700: color-mix(in srgb, var(--brand-primary) 85%, black);
+  --primary-800: color-mix(in srgb, var(--brand-primary) 70%, black);
+  --primary-900: color-mix(in srgb, var(--brand-primary) 55%, black);
+  --primary-950: color-mix(in srgb, var(--brand-primary) 40%, black);
+
+  /*
+   * ---------- Neutros quentes: do Papel à Tinta, em 10 degraus (% de Tinta) ----------
+   * 100=8 · 200=16 · 300=30 · 400=50 · 500=62 · 600=70 · 700=78 · 800=87 · 900=94 · 950=100.
+   * Texto: use do 500 em diante (≥ 5,1:1 sobre o Papel). O 400 (3,5:1) só serve a ícones e fios.
+   */
+  --surface-0: var(--brand-paper);
+  --surface-50: var(--brand-background);
+  --surface-100: color-mix(in srgb, var(--brand-ink) 8%, var(--brand-background));
+  --surface-200: color-mix(in srgb, var(--brand-ink) 16%, var(--brand-background));
+  --surface-300: color-mix(in srgb, var(--brand-ink) 30%, var(--brand-background));
+  --surface-400: color-mix(in srgb, var(--brand-ink) 50%, var(--brand-background));
+  --surface-500: color-mix(in srgb, var(--brand-ink) 62%, var(--brand-background));
+  --surface-600: color-mix(in srgb, var(--brand-ink) 70%, var(--brand-background));
+  --surface-700: color-mix(in srgb, var(--brand-ink) 78%, var(--brand-background));
+  --surface-800: color-mix(in srgb, var(--brand-ink) 87%, var(--brand-background));
+  --surface-900: color-mix(in srgb, var(--brand-ink) 94%, var(--brand-background));
+  --surface-950: var(--brand-ink);
+}
+
+/*
+ * ---------- Painel: tema escuro e trilho fixo ----------
+ * O atributo data-admin-theme="dark" vai no <body> (não no <html>, que leva as cores do admin em style inline; e o body é
+ * ancestral dos overlays da Prime, que vão para o fim do body). As cores DERIVADAS são redeclaradas aqui, porque um
+ * custom property com var() é resolvido onde é declarado. .tokens-light mantém um bloco (menu lateral) sempre Tinta/Papel.
+ * Regras de contraste do escuro: texto claro (Papel) sobre fundo ~#141416; Sol forte vira Sol claro (texto); texto sobre
+ * Sol/Ipê/Cacto continua TINTA (override logo abaixo).
+ */
+[data-admin-theme="dark"] {
+  --brand-primary: #f4f2ed;
+  --brand-background: #141416;
+}
+.tokens-light {
+  --brand-primary: #111113;
+  --brand-background: #f7f5f0;
+}
+[data-admin-theme="dark"],
+.tokens-light {
+  --brand-ink: var(--brand-primary);
+  --brand-paper: color-mix(in srgb, var(--brand-background) 55%, white);
+  --brand-accent-strong: color-mix(in srgb, var(--brand-accent) 67%, black);
+  --brand-accent-soft: color-mix(in srgb, var(--brand-accent) 14%, var(--brand-background));
+  --brand-accent-light: color-mix(in srgb, var(--brand-accent) 85%, white);
+  --brand-cacto-strong: color-mix(in srgb, var(--brand-cacto) 67%, black);
+  --primary-50: color-mix(in srgb, var(--brand-primary) 6%, white);
+  --primary-100: color-mix(in srgb, var(--brand-primary) 12%, white);
+  --primary-200: color-mix(in srgb, var(--brand-primary) 24%, white);
+  --primary-300: color-mix(in srgb, var(--brand-primary) 40%, white);
+  --primary-400: color-mix(in srgb, var(--brand-primary) 60%, white);
+  --primary-500: color-mix(in srgb, var(--brand-primary) 80%, white);
+  --primary-600: var(--brand-primary);
+  --primary-700: color-mix(in srgb, var(--brand-primary) 85%, black);
+  --primary-800: color-mix(in srgb, var(--brand-primary) 70%, black);
+  --primary-900: color-mix(in srgb, var(--brand-primary) 55%, black);
+  --primary-950: color-mix(in srgb, var(--brand-primary) 40%, black);
+  --surface-0: var(--brand-paper);
+  --surface-50: var(--brand-background);
+  --surface-100: color-mix(in srgb, var(--brand-ink) 8%, var(--brand-background));
+  --surface-200: color-mix(in srgb, var(--brand-ink) 16%, var(--brand-background));
+  --surface-300: color-mix(in srgb, var(--brand-ink) 30%, var(--brand-background));
+  --surface-400: color-mix(in srgb, var(--brand-ink) 50%, var(--brand-background));
+  --surface-500: color-mix(in srgb, var(--brand-ink) 62%, var(--brand-background));
+  --surface-600: color-mix(in srgb, var(--brand-ink) 70%, var(--brand-background));
+  --surface-700: color-mix(in srgb, var(--brand-ink) 78%, var(--brand-background));
+  --surface-800: color-mix(in srgb, var(--brand-ink) 87%, var(--brand-background));
+  --surface-900: color-mix(in srgb, var(--brand-ink) 94%, var(--brand-background));
+  --surface-950: var(--brand-ink);
+}
+/* Escuro: superfície elevada = fundo um fio mais claro (a fórmula do claro daria um cinza claro demais); Sol/Cacto de texto
+   ficam claros; sobre Sol/Ipê/Cacto o texto continua Tinta (exceto no hover, que inverte como no tema claro). */
+[data-admin-theme="dark"] {
+  --brand-paper: color-mix(in srgb, var(--brand-background) 90%, white);
+  --brand-accent-strong: color-mix(in srgb, var(--brand-accent) 80%, white);
+  --brand-cacto-strong: color-mix(in srgb, var(--brand-cacto) 60%, white);
+  color-scheme: dark;
+}
+[data-admin-theme="dark"] :is(.bg-accent, .bg-ipe, .bg-cacto):not(:hover) {
+  --brand-ink: #111113;
+  --brand-paper: #f7f5f0;
+}
+
+@theme inline {
+  /* Marca */
+  --color-brand: var(--brand-primary);
+  --color-accent: var(--brand-accent);
+  --color-accent-strong: var(--brand-accent-strong);
+  --color-accent-soft: var(--brand-accent-soft);
+  --color-accent-light: var(--brand-accent-light);
+  --color-cacto: var(--brand-cacto);
+  --color-cacto-strong: var(--brand-cacto-strong);
+  --color-ipe: var(--brand-ipe);
+  --color-sand: var(--brand-background);
+  --color-paper: var(--brand-paper);
+  --color-ink: var(--brand-ink);
+
+  /* Escalas usadas pelo nosso código */
+  --color-primary: var(--primary-600);
+  --color-primary-emphasis: var(--primary-700);
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+  --color-primary-950: var(--primary-950);
+  --color-surface-0: var(--surface-0);
+  --color-surface-50: var(--surface-50);
+  --color-surface-100: var(--surface-100);
+  --color-surface-200: var(--surface-200);
+  --color-surface-300: var(--surface-300);
+  --color-surface-400: var(--surface-400);
+  --color-surface-500: var(--surface-500);
+  --color-surface-600: var(--surface-600);
+  --color-surface-700: var(--surface-700);
+  --color-surface-800: var(--surface-800);
+  --color-surface-900: var(--surface-900);
+  --color-surface-950: var(--surface-950);
+
+  /*
+   * O preset Tailwind da PrimeReact 10 (primereact/passthrough/tailwind) usa as paletas "blue"
+   * (destaque) e "gray" (neutros). Remapeá-las faz os componentes herdarem a identidade sem
+   * reescrever o preset. Nosso código não usa blue/gray diretamente.
+   */
+  --color-blue-50: var(--primary-50);
+  --color-blue-100: var(--primary-100);
+  --color-blue-200: var(--primary-200);
+  --color-blue-300: var(--primary-300);
+  --color-blue-400: var(--primary-400);
+  --color-blue-500: var(--primary-600);
+  --color-blue-600: var(--primary-700);
+  --color-blue-700: var(--primary-800);
+  --color-blue-800: var(--primary-900);
+  --color-blue-900: var(--primary-950);
+  --color-blue-950: var(--primary-950);
+  --color-gray-50: var(--surface-50);
+  --color-gray-100: var(--surface-100);
+  --color-gray-200: var(--surface-200);
+  --color-gray-300: var(--surface-300);
+  --color-gray-400: var(--surface-400);
+  --color-gray-500: var(--surface-600);
+  --color-gray-600: var(--surface-700);
+  --color-gray-700: var(--surface-800);
+  --color-gray-800: var(--surface-900);
+  --color-gray-900: var(--surface-950);
+  --color-gray-950: var(--surface-950);
+  --color-white: var(--brand-paper);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Cantos retos ou raio mínimo (2px). rounded-full continua valendo para círculos e arcos. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-3xl: 16px;
+  /* Padrão do projeto: controles (botões, campos, etiquetas) e cartões. */
+  --radius-control: 6px;
+  --radius-card: 10px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Texto secundário com contraste AA sobre o Papel (substitui o utilitário do plugin da v11). */
+@utility text-muted-color {
+  color: var(--surface-600);
+}

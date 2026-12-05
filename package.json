@@ -1,0 +1,48 @@
+{
+  "name": "preview-corretor-imoveis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:reset": "node scripts/db-reset.mts",
+    "db:supabase": "node scripts/supabase-migrate.mts",
+    "preflight": "node scripts/preflight.mts",
+    "db:migrate-theme": "node scripts/migrate-theme.mts"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
+    "@phosphor-icons/react": "^2.1.10",
+    "@skeletonlabs/skeleton": "^5.0.7",
+    "@skeletonlabs/skeleton-react": "^5.0.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "clsx": "^2.1.1",
+    "jose": "^6.2.19",
+    "motion": "^14.14.0",
+    "next": "16.5.0",
+    "primereact": "^10.9.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.92.0",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
