@@ -31,7 +31,7 @@ if (provider === "supabase") {
   if (!env("SUPABASE_SERVICE_ROLE_KEY")) errors.push("SUPABASE_SERVICE_ROLE_KEY não definida.");
 } else {
   warnings.push(
-    "DATA_PROVIDER=mock grava em arquivos (.data/): só serve em servidor com disco persistente. Em hospedagem serverless (ex.: Vercel) use supabase.",
+    "DATA_PROVIDER=mock: local grava em .data/; na Vercel só persiste com o Vercel Blob conectado (BLOB_READ_WRITE_TOKEN). Para produção real use supabase.",
   );
 }
 

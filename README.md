@@ -110,6 +110,7 @@ Convenções detalhadas e decisões de arquitetura: `CLAUDE.md`. Escopo completo
 ## Dados e imagens
 
 - Com `DATA_PROVIDER=mock`, os dados ficam em `.data/db.json` e os uploads em `.data/uploads/` (pasta fora do git).
+- **Preview na Vercel (mock):** no painel da Vercel, Storage → Create → Blob e conecte ao projeto (isso cria `BLOB_READ_WRITE_TOKEN`; faça um novo deploy). Aí o `db.json` e as fotos ficam no Blob e as edições persistem e aparecem no site. Sem o Blob, a Vercel usa `/tmp` (as edições somem em cold start). Para voltar aos dados de exemplo, apague `corretor-demo/db.json` no Blob. Limites: o Blob não tem transações (a última escrita vence após algumas retentativas) e a Vercel limita o corpo de cada requisição a ~4,5 MB (fotos grandes falham).
   Com `supabase`, ficam no Postgres e no bucket privado `media` (ver `src/lib/data/supabase/README.md`).
 - As fotos do seed vêm do Unsplash (`images.unsplash.com`, já liberado em `next.config.ts`).
 - O seed é **fictício**. Os depoimentos de exemplo entram marcados como EXEMPLO e ocultos, e só aparecem no site

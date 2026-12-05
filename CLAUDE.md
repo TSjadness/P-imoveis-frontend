@@ -256,6 +256,7 @@ Regras do Next.js 16 para agentes: @AGENTS.md (ler a doc em `node_modules/next/d
 - Mutações via Server Actions (`"use server"`), validadas com zod e seguidas de `revalidatePath`.
 
 ## Arquitetura de dados
+- **Mock — onde os dados ficam (`mock/db.ts`, escolhido sozinho):** `BLOB_READ_WRITE_TOKEN` → Vercel Blob (`corretor-demo/db.json` + `corretor-demo/uploads/`; escrita otimista com `ifMatch`/etag e retentativa, então o `fn` de `mutateDb` só pode transformar o `db`, sem efeitos externos; cache de leitura de 1,5 s); senão `VERCEL` → pasta temporária do SO (some em cold start); senão `.data/`. `@vercel/blob` (Apache-2.0). Na Vercel, upload por Server Action tem teto de ~4,5 MB por requisição.
 - As telas importam de `@/lib/data/queries` (leituras públicas com cache) ou `getData()` de `@/lib/data`
   (admin e Server Actions). Nunca de `mock/`. Tipos: `@/lib/data/types`. Rótulos pt-BR: `@/lib/labels`.
 - Busca/filtros/facetas: lógica pura em `src/lib/data/query/property-query.ts` (facetas disjuntivas; vendidos e
