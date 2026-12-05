@@ -183,3 +183,4 @@ Roteiro:
 - SEO: metadata por página, sitemap e robots dinâmicos (sem `/admin`), imagem OG por imóvel e JSON-LD
   (`RealEstateAgent` na home e anúncio na página do imóvel).
 "# P-imoveis-frontend" 
+"# P-imoveis-frontend" 
